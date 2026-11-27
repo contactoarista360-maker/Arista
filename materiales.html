@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merch &amp; Material POP — ARISTA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --vino: #5C1924;
+      --vino-claro: #7D2332;
+      --vino-oscuro: #3D0E16;
+      --beige: #F6EFE6;
+      --beige-claro: #FFFDF9;
+      --beige-borde: #E2D5C5;
+      --petroleo: #163A38;
+      --tinta: #231517;
+      --tinta-suave: #584347;
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --transicion: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--vino);
+      color: var(--beige);
+      font-family: var(--font-sans);
+      font-size: clamp(0.96rem, 0.4vw + 0.88rem, 1.05rem);
+      line-height: 1.62;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(125, 35, 50, 0.65), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(22, 58, 56, 0.42), transparent 40%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .contenedor { width: min(1160px, 92%); margin: 0 auto; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(61, 14, 22, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(246, 239, 230, 0.16);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 0.75rem;
+    }
+
+    .logo-arista {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 0.82;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--beige);
+      letter-spacing: -0.03em;
+    }
+
+    .logo-arista span { font-size: 1.55rem; }
+    .logo-arista span:last-child { padding-left: 0.5rem; color: #E8C7A8; }
+
+    nav.enlaces {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    nav.enlaces a { padding: 6px 2px; white-space: nowrap; position: relative; }
+    nav.enlaces a.activa::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: #E8C7A8;
+    }
+
+    .btn-hamburguesa {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(246, 239, 230, 0.25);
+      background: rgba(246, 239, 230, 0.1);
+      color: var(--beige);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.75rem 1.3rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transicion);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-beige {
+      background: var(--beige);
+      color: var(--vino-oscuro);
+    }
+
+    .btn-borde-beige {
+      background: transparent;
+      border-color: rgba(246, 239, 230, 0.55);
+      color: var(--beige);
+    }
+
+    .subpagina { padding: clamp(2rem, 5vw, 3.8rem) 0 4.5rem; }
+
+    .pildora-petroleo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      background: var(--petroleo);
+      color: var(--beige);
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      line-height: 1.04;
+      color: var(--beige-claro);
+      margin-bottom: 0.65rem;
+    }
+
+    h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      color: #F4D5B8;
+    }
+
+    .subtexto { color: rgba(246, 239, 230, 0.88); max-width: 62ch; margin-bottom: 1.6rem; }
+
+    .filtros { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; }
+
+    .btn-filtro {
+      min-height: 40px;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 239, 230, 0.35);
+      background: rgba(246, 239, 230, 0.12);
+      color: var(--beige);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-filtro.activo,
+    .btn-filtro:hover {
+      background: var(--beige);
+      color: var(--vino-oscuro);
+      border-color: var(--beige);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+
+    .tarjeta {
+      background: var(--beige);
+      color: var(--tinta);
+      border-radius: 22px;
+      padding: clamp(1.25rem, 3vw, 1.7rem);
+      box-shadow: 0 14px 32px rgba(24, 5, 9, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .tarjeta.oculta { display: none; }
+
+    .chip-vino {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(92, 25, 36, 0.12);
+      color: var(--vino);
+    }
+
+    .chip-petroleo {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      background: var(--petroleo);
+      color: var(--beige);
+    }
+
+    .tarjeta h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      color: var(--vino-oscuro);
+      margin: 0.6rem 0 0.4rem;
+    }
+
+    .tarjeta p { color: var(--tinta-suave); font-size: 0.94rem; }
+
+    footer {
+      background: var(--vino-oscuro);
+      color: var(--beige);
+      padding: 2rem 0;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .btn-hamburguesa { display: inline-flex; }
+
+      nav.enlaces {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--vino-oscuro);
+        border-bottom: 1px solid rgba(246, 239, 230, 0.2);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 4%;
+        gap: 0.35rem;
+      }
+
+      nav.enlaces.abierto { display: flex; }
+      nav.enlaces a { padding: 0.75rem 0.5rem; border-bottom: 1px solid rgba(246, 239, 230, 0.12); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="contenedor nav-wrap">
+      <a href="index.html" class="logo-arista">
+        <span>ARI</span>
+        <span>STA</span>
+      </a>
+
+      <nav class="enlaces" id="menuNav">
+        <a href="index.html">Inicio</a>
+        <a href="materiales.html" class="activa">Merch &amp; Material POP</a>
+        <a href="contacto.html">Contáctanos</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <a href="contacto.html" class="btn btn-beige">Solicitar pedido</a>
+        <button type="button" class="btn-hamburguesa" id="btnMenu" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpagina">
+    <div class="contenedor">
+      <div style="margin-bottom:1.25rem;">
+        <a href="index.html" class="btn btn-borde-beige">← Volver al inicio</a>
+      </div>
+
+      <div class="pildora-petroleo">Subpágina · Merch &amp; Material POP</div>
+      <h1>Merch y <em>Material POP</em></h1>
+      <p class="subtexto">
+        Piezas diseñadas para activaciones, puntos de encuentro, eventos y la experiencia del Café Narrativo de ARISTA.
+      </p>
+
+      <div class="filtros">
+        <button type="button" class="btn-filtro activo" data-pop="todos">Todos (6)</button>
+        <button type="button" class="btn-filtro" data-pop="merch">Merch</button>
+        <button type="button" class="btn-filtro" data-pop="pop">Material POP</button>
+      </div>
+
+      <div class="grid-3">
+        <article class="tarjeta item-pop" data-tipo="merch">
+          <div>
+            <span class="chip-vino">Merch</span>
+            <h2>Taza Cerámica Vino Tinto</h2>
+            <p>Taza esmaltada en vino tinto e interior beige para sesiones de café narrativo y obsequios de marca.</p>
+          </div>
+          <a href="contacto.html" class="btn" style="background:var(--vino); color:var(--beige);">Consultar pieza</a>
+        </article>
+
+        <article class="tarjeta item-pop" data-tipo="merch">
+          <div>
+            <span class="chip-vino">Merch</span>
+            <h2>Tote Bag Algodón Beige</h2>
+            <p>Bolsa de lona beige con logotipo apilado ARI / STA y frase de campaña para eventos y activaciones.</p>
+          </div>
+          <a href="contacto.html" class="btn" style="background:var(--vino); color:var(--beige);">Consultar pieza</a>
+        </article>
+
+        <article class="tarjeta item-pop" data-tipo="merch">
+          <div>
+            <span class="chip-vino">Merch</span>
+            <h2>Libreta de Guion &amp; Briefing</h2>
+            <p>Cuaderno con tapa vino tinto y hojas beige para notas estratégicas, guiones y bocetos.</p>
+          </div>
+          <a href="contacto.html" class="btn" style="background:var(--vino); color:var(--beige);">Consultar pieza</a>
+        </article>
+
+        <article class="tarjeta item-pop" data-tipo="pop">
+          <div>
+            <span class="chip-petroleo">Material POP</span>
+            <h2>Afiches y Cartelería Urbana</h2>
+            <p>Piezas impresas para muros, vitrinas y campañas de expectativa en Valencia.</p>
+          </div>
+          <a href="contacto.html" class="btn" style="background:var(--petroleo); color:var(--beige);">Consultar POP</a>
+        </article>
+
+        <article class="tarjeta item-pop" data-tipo="pop">
+          <div>
+            <span class="chip-petroleo">Material POP</span>
+            <h2>Pack de Stickers Troquelados</h2>
+            <p>Adhesivos con identidad de la agencia para empaques, termos y puntos de venta.</p>
+          </div>
+          <a href="contacto.html" class="btn" style="background:var(--petroleo); color:var(--beige);">Consultar POP</a>
+        </article>
+
+        <article class="tarjeta item-pop" data-tipo="pop">
+          <div>
+            <span class="chip-petroleo">Material POP</span>
+            <h2>Porta-Vasos &amp; Menú Narrativo</h2>
+            <p>Soportes de mesa que conectan la experiencia del café con la propuesta creativa de ARISTA.</p>
+          </div>
+          <a href="contacto.html" class="btn" style="background:var(--petroleo); color:var(--beige);">Consultar POP</a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="contenedor footer-flex">
+      <strong>ARISTA · Merch &amp; Material POP</strong>
+      <span>Valencia, Carabobo</span>
+    </div>
+  </footer>
+
+  <script>
+    const btnMenu = document.getElementById('btnMenu');
+    const menuNav = document.getElementById('menuNav');
+    btnMenu.addEventListener('click', () => menuNav.classList.toggle('abierto'));
+
+    const botones = document.querySelectorAll('.btn-filtro');
+    const items = document.querySelectorAll('.item-pop');
+    botones.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tipo = btn.dataset.pop;
+        botones.forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        items.forEach(item => item.classList.toggle('oculta', tipo !== 'todos' && item.dataset.tipo !== tipo));
+      });
+    });
+  </script>
+</body>
+</html>
