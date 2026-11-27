@@ -69,27 +69,19 @@
     /* ==========================================================================
        2. LOGO OFICIAL ARISTA (ESTILO CURVO ORGÁNICO ARI / STA)
        ========================================================================== */
-    .logo-oficial {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 0.84;
-      user-select: none;
-      transition: transform var(--transicion);
+    .icono-nav-arista {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid rgba(242, 232, 216, 0.35);
+      box-shadow: 0 6px 16px rgba(20, 4, 7, 0.28);
+      transition: transform 0.25s ease;
     }
 
-    .logo-oficial:hover { transform: scale(1.03); }
-
-    .logo-svg {
-      height: 54px;
-      width: auto;
-      display: block;
-    }
-
-    .logo-svg-grande {
-      height: 82px;
-      width: auto;
-      display: block;
+    .icono-nav-arista:hover {
+      transform: scale(1.05);
     }
 
     /* ==========================================================================
@@ -867,20 +859,9 @@
   <header class="topbar">
     <div class="contenedor nav-wrap">
       <!-- Logo oficial ARI / STA con trazos curvos -->
-      <a href="#banner" class="logo-oficial" aria-label="ARISTA Inicio">
-        <svg class="logo-svg" viewBox="0 0 155 96" role="img" aria-label="ARISTA">
-          <g fill="currentColor" style="color: var(--beige);">
-            <path d="M24 38 C14 38, 10 31, 14 24 C18 17, 29 14, 36 19 C39 21, 41 18, 43 15 C46 10, 53 10, 55 15 L66 42 C68 46, 63 50, 58 48 L54 39 L37 39 L34 45 C31 49, 25 48, 25 43 Z M41 25 L39 32 L51 32 L48 23 Z" />
-            <path d="M71 17 C71 13, 76 11, 80 12 L94 12 C104 12, 110 17, 110 24 C110 29, 106 33, 101 34 L110 43 C113 46, 109 50, 104 49 L93 36 L83 36 L83 45 C83 49, 75 49, 75 45 Z M83 19 L83 29 L93 29 C97 29, 99 27, 99 24 C99 21, 97 19, 93 19 Z" />
-            <path d="M118 15 C118 11, 126 11, 126 15 L126 45 C126 49, 118 49, 118 45 Z" />
-          </g>
-          <g fill="currentColor" style="color: var(--oro-suave);">
-            <path d="M26 78 C22 75, 24 69, 29 70 C33 71, 36 74, 41 74 C45 74, 47 72, 47 69 C47 67, 44 65, 38 64 C29 62, 24 58, 24 52 C24 45, 31 41, 40 41 C47 41, 52 44, 55 47 C57 50, 53 54, 49 52 C46 50, 43 49, 40 49 C36 49, 34 50, 34 52 C34 54, 37 55, 43 57 C52 59, 57 63, 57 69 C57 77, 50 82, 40 82 C33 82, 29 80, 26 78 Z" />
-            <path d="M74 50 L63 50 C59 50, 59 42, 63 42 L93 42 C97 42, 97 50, 93 50 L83 50 L83 78 C83 82, 74 82, 74 78 Z" />
-            <path d="M106 79 C102 81, 97 78, 99 73 L112 44 C114 40, 121 40, 123 44 L136 74 C138 78, 132 81, 128 78 L125 71 L110 71 L106 79 Z M118 54 L113 64 L122 64 Z" />
-          </g>
-        </svg>
-      </a>
+     <a href="#banner" aria-label="ARISTA Inicio" style="display:inline-flex; align-items:center;">
+      <img src="logo.jpeg" alt="Icono ARISTA" class="icono-nav-arista" />
+    </a>
 
       <nav class="enlaces" id="menuNav">
         <a href="#banner">Inicio</a>
