@@ -337,6 +337,7 @@
   </style>
 </head>
 <body>
+    
   <header class="topbar">
     <div class="contenedor nav-wrap">
       <a href="index.html" class="logo-arista">
@@ -375,7 +376,7 @@
           <p>Estrategia 360°, dirección creativa y café narrativo para marcas con identidad.</p>
           <ul>
             <li><strong>📍 Ubicación:</strong> Valencia, estado Carabobo, Venezuela.</li>
-            <li><strong>✉️ Correo directo:</strong> contacto@aristaagencia.com</li>
+            <li><strong>✉️ Correo directo:</strong> contacto.arista360@gmail.com</li>
             <li><strong>☕ Reuniones:</strong> Presenciales o virtuales previa coordinación.</li>
           </ul>
         </aside>
@@ -394,10 +395,14 @@
           <div class="campo">
             <label for="servicio">Asunto / Servicio</label>
             <select id="servicio" name="servicio">
-              <option value="Campaña de lanzamiento (60s)">Campaña de lanzamiento (60s)</option>
-              <option value="Merch y Material POP">Merch y Material POP</option>
-              <option value="Estrategia y gestión 360°">Estrategia y gestión 360°</option>
+              <option value="Campaña de lanzamiento (60s)">Campaña de Lanzamiento</option>
+              <option value="Merch y Material POP">Merch</option>
+              <option value="Merch y Material POP">Material POP</option>
+              <option value="Estrategia y gestión 360°">Branding</option>
               <option value="Reunión de Café Narrativo">Reunión de Café Narrativo</option>
+              <option value="Merch y Material POP">Línea Editorial</option>
+              <option value="Merch y Material POP">Producción Audiovisual</option>
+              <option value="Merch y Material POP">Diseño y Desarrollo Web</option>
             </select>
           </div>
 
@@ -422,10 +427,10 @@
           <article class="social-card">
             <div>
               <strong>Instagram</strong>
-              <p class="handle">@arista.agencia</p>
+              <p class="handle">@agencia_arista</p>
               <p style="font-size:0.88rem; color:var(--tinta-suave); margin-top:0.4rem;">Dirección de arte, carruseles editoriales y detrás de cámara.</p>
             </div>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-vino">Abrir Instagram</a>
+            <a href="https://www.instagram.com/agencia_arista/" target="_blank" rel="noopener" class="btn btn-vino">Abrir Instagram</a>
           </article>
 
           <article class="social-card">
@@ -496,6 +501,12 @@
     } catch (error) {
       estadoCorreo.textContent = 'Hubo un error de conexión al enviar.';
     }
+
+    const btnMenu = document.getElementById('btnMenu');
+    const menuNav = document.getElementById('menuNav');
+    btnMenu.addEventListener('click', () => menuNav.classList.toggle('abierto'));
+    menuNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuNav.classList.remove('abierto')));
+
   });
 </script>
 </body>

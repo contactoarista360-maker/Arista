@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARISTA — Agencia Publicitaria 360° &amp; Café Narrativo</title>
 
+  <!-- Icono en la pestaña del navegador (cambia la ruta si tu imagen tiene otro nombre o carpeta) -->
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,9 +17,6 @@
   />
 
   <style>
-    /* ==========================================================================
-       1. PALETA OFICIAL ARISTA: VINO TINTO + BEIGE + VERDE PETRÓLEO
-       ========================================================================== */
     :root {
       --vino: #53131E;
       --vino-claro: #741D2C;
@@ -59,16 +60,14 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input, textarea, select { font-family: inherit; }
+    button { font-family: inherit; }
 
     .contenedor {
       width: min(1160px, 92%);
       margin: 0 auto;
     }
 
-    /* ==========================================================================
-       2. LOGO OFICIAL ARISTA (ESTILO CURVO ORGÁNICO ARI / STA)
-       ========================================================================== */
+    /* Icono en barra superior */
     .icono-nav-arista {
       width: 48px;
       height: 48px;
@@ -77,16 +76,11 @@
       display: block;
       border: 2px solid rgba(242, 232, 216, 0.35);
       box-shadow: 0 6px 16px rgba(20, 4, 7, 0.28);
-      transition: transform 0.25s ease;
+      transition: transform var(--transicion);
     }
 
-    .icono-nav-arista:hover {
-      transform: scale(1.05);
-    }
+    .icono-nav-arista:hover { transform: scale(1.05); }
 
-    /* ==========================================================================
-       3. NAVEGACIÓN
-       ========================================================================== */
     header.topbar {
       position: sticky;
       top: 0;
@@ -192,14 +186,7 @@
       color: var(--vino-oscuro);
     }
 
-    .btn-vino {
-      background: var(--vino);
-      color: var(--beige);
-    }
-
-    /* ==========================================================================
-       4. BANNER PRINCIPAL + ICONOS DE REDES SOCIALES
-       ========================================================================== */
+    /* Banner Principal */
     .banner-sec { padding: 1.65rem 0 1.2rem; }
 
     .banner-caja {
@@ -321,7 +308,6 @@
       fill: currentColor;
     }
 
-    /* Tarjeta lateral en beige cálido */
     .tarjeta-editorial-banner {
       background: linear-gradient(165deg, var(--beige), var(--beige-suave));
       color: var(--tinta);
@@ -377,9 +363,7 @@
       border-left: 3px solid var(--vino);
     }
 
-    /* ==========================================================================
-       5. SECCIONES Y TARJETAS
-       ========================================================================== */
+    /* Secciones */
     section.seccion { padding: clamp(2.5rem, 6vw, 4.1rem) 0; }
 
     .encabezado-sec {
@@ -440,7 +424,7 @@
       color: var(--beige);
     }
 
-    /* Portafolio + Cuadro de video */
+    /* Portafolio + Cuadro de video estático (se carga desde código) */
     .tarjeta-campana h3 {
       font-family: var(--font-serif);
       font-size: clamp(1.4rem, 2.5vw, 1.75rem);
@@ -459,10 +443,10 @@
       background: var(--vino-oscuro);
       color: var(--beige);
       border-radius: 16px;
-      padding: 0.9rem;
+      padding: 0.85rem;
     }
 
-    .cuadro-video label {
+    .cuadro-video .etiqueta-video {
       display: block;
       font-family: var(--font-display);
       font-size: 0.75rem;
@@ -478,42 +462,9 @@
       border-radius: 12px;
       background: #1A060A;
       display: block;
-      margin-bottom: 0.65rem;
     }
 
-    .fila-video-input {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .fila-video-input input {
-      flex: 1 1 180px;
-      min-height: 40px;
-      padding: 0.45rem 0.75rem;
-      border-radius: 10px;
-      border: 1px solid rgba(242, 232, 216, 0.25);
-      background: rgba(242, 232, 216, 0.1);
-      color: var(--beige);
-      font-size: 0.85rem;
-    }
-
-    .fila-video-input input::placeholder { color: rgba(242, 232, 216, 0.62); }
-
-    .btn-cargar-video {
-      min-height: 40px;
-      padding: 0.45rem 0.95rem;
-      border-radius: 10px;
-      border: none;
-      background: var(--beige);
-      color: var(--vino-oscuro);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    /* Guiones y Paso a Paso */
+    /* Guiones y Paso a Paso en código */
     .caja-guiones {
       margin-top: 1.85rem;
       background: linear-gradient(160deg, var(--beige), var(--beige-suave));
@@ -560,17 +511,15 @@
     .panel-guion { display: none; }
     .panel-guion.activo { display: block; }
 
-    .panel-guion textarea {
-      width: 100%;
-      min-height: 155px;
-      padding: 0.9rem 1rem;
-      border-radius: 14px;
+    .hoja-guion {
+      background: rgba(255, 255, 255, 0.52);
       border: 1px solid var(--beige-borde);
-      background: var(--beige-suave);
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
       color: var(--tinta);
-      font-size: 0.92rem;
-      line-height: 1.55;
-      margin-bottom: 0.8rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      white-space: pre-line;
     }
 
     .pasos-grid {
@@ -596,9 +545,7 @@
 
     .paso-item p { font-size: 0.88rem; color: var(--tinta-suave); }
 
-    /* ==========================================================================
-       6. DEPARTAMENTOS + ORGANIGRAMA RENOVADO
-       ========================================================================== */
+    /* Departamentos + Organigrama */
     .tarjeta-depto h3 {
       font-family: var(--font-serif);
       font-size: clamp(1.38rem, 2.5vw, 1.72rem);
@@ -647,7 +594,6 @@
       padding: 1.1rem 1.3rem;
       text-align: center;
       box-shadow: 0 12px 26px rgba(55, 10, 18, 0.24);
-      position: relative;
     }
 
     .org-raiz strong {
@@ -665,7 +611,6 @@
       margin-top: 0.2rem;
     }
 
-    /* Líneas conectoras del organigrama */
     .org-conector-vertical {
       width: 2px;
       height: 28px;
@@ -728,9 +673,7 @@
       margin-top: 0.55rem;
     }
 
-    /* ==========================================================================
-       7. EQUIPO: ESTILO DE CADA UNO + CÍRCULO DE FOTO
-       ========================================================================== */
+    /* Equipo: círculo de foto configurado desde el código */
     .cabecera-miembro {
       display: flex;
       align-items: center;
@@ -739,8 +682,8 @@
     }
 
     .marco-foto {
-      width: 74px;
-      height: 74px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       background: linear-gradient(145deg, var(--vino-claro), var(--vino-oscuro));
       border: 3px solid var(--petroleo);
@@ -756,15 +699,12 @@
       color: var(--beige);
     }
 
-    .marco-foto img {
+    .marco-foto img.foto-equipo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
+      display: block;
     }
-
-    .marco-foto.con-foto img { display: block; }
-    .marco-foto.con-foto span { display: none; }
 
     .miembro-card h3 {
       font-family: var(--font-serif);
@@ -781,25 +721,6 @@
       margin-bottom: 0.55rem;
     }
 
-    .input-foto-label {
-      margin-top: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      min-height: 36px;
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--vino);
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .input-foto-label input { display: none; }
-
-    /* ==========================================================================
-       8. FOOTER Y AJUSTES PARA TELÉFONO
-       ========================================================================== */
     footer {
       background: var(--vino-oscuro);
       color: var(--beige);
@@ -825,7 +746,6 @@
       .pasos-grid { grid-template-columns: 1fr; }
 
       .org-linea-horizontal { display: none; }
-
       .btn-hamburguesa { display: inline-flex; }
 
       nav.enlaces {
@@ -858,18 +778,18 @@
 
   <header class="topbar">
     <div class="contenedor nav-wrap">
-      <!-- Logo oficial ARI / STA con trazos curvos -->
-     <a href="#banner" aria-label="ARISTA Inicio" style="display:inline-flex; align-items:center;">
-      <img src="logo.jpeg" alt="Icono ARISTA" class="icono-nav-arista" />
-    </a>
+      <!-- Icono circular de ARISTA en la barra de navegación -->
+      <a href="#banner" aria-label="ARISTA Inicio" style="display:inline-flex; align-items:center;">
+        <img src="logo.jpeg" alt="Icono ARISTA" class="icono-nav-arista" />
+      </a>
 
       <nav class="enlaces" id="menuNav">
         <a href="#banner">Inicio</a>
         <a href="#portafolio">Portafolio</a>
         <a href="#departamentos">Departamentos</a>
         <a href="#equipo">Equipo</a>
-        <a href="materiales.html">Merch</a>
-        <a href="contacto.html">Contacto</a>
+        <a href="materiales.html">Merch &amp; POP</a>
+        <a href="contacto.html">Contáctanos</a>
       </nav>
 
       <div class="controles-nav">
@@ -880,7 +800,7 @@
   </header>
 
   <main>
-    <!-- 1. BANNER PRINCIPAL -->
+    <!-- 1. BANNER -->
     <section class="banner-sec" id="banner">
       <div class="contenedor">
         <div class="banner-caja">
@@ -904,13 +824,13 @@
                 <span>Agencia Publicitaria 360° y Café Narrativo</span>
               </div>
               <div class="iconos-sociales" aria-label="Redes sociales de ARISTA">
-                <a href="contacto.html" class="icono-red" aria-label="Instagram" title="Instagram">
+                <a href="https://www.instagram.com/agencia_arista/" class="icono-red" aria-label="Instagram" title="Instagram">
                   <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
                 </a>
                 <a href="contacto.html" class="icono-red" aria-label="TikTok" title="TikTok">
                   <svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 0 20 7.4V4.2a7.3 7.3 0 0 1-3.4-.9V2h-3.1v13.5a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V9.8a5.7 5.7 0 1 0 4.8 5.6V8.5c1.1.8 2.4 1.3 3.8 1.4V6.8c-1.4-.1-2.7-.5-3.8-1z"/></svg>
                 </a>
-                <a href="contacto.html" class="icono-red" aria-label="YouTube" title="YouTube">
+                <a href="https://www.youtube.com/@Arista-360" class="icono-red" aria-label="YouTube" title="YouTube">
                   <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>
                 </a>
                 <a href="contacto.html" class="icono-red" aria-label="LinkedIn" title="LinkedIn">
@@ -939,18 +859,18 @@
       </div>
     </section>
 
-    <!-- 2. PORTAFOLIO + CUADRO DE VIDEO + GUIONES Y PASO A PASO -->
+    <!-- 2. PORTAFOLIO (VIDEOS DE CAMPAÑA + GUIONES EN CÓDIGO) -->
     <section class="seccion" id="portafolio">
       <div class="contenedor">
         <div class="encabezado-sec">
           <h2>Nuestro <em>portafolio</em></h2>
           <p>
-            Campañas listas para recibir el video editado una vez grabadas, junto con el espacio de guiones, storyboard y paso a paso.
+            Campañas en desarrollo con espacio de video configurado directamente en el código, más guiones escritos, guiones técnicos, storyboard y paso a paso.
           </p>
         </div>
 
         <div class="grid-2">
-          <!-- Campaña Navideña en Avenida Bolívar -->
+          <!-- Campaña Navideña Av. Bolívar: pon la ruta de tu video en src="..." -->
           <article class="tarjeta-beige tarjeta-campana">
             <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
               <span class="chip-vino">Campaña Urbana Navideña</span>
@@ -962,49 +882,18 @@
             </p>
 
             <div class="cuadro-video">
-              <label for="urlVideoNavidad">Cuadro de video editado — Intervención Navideña</label>
-              <video id="playerNavidad" controls preload="metadata">
-                <source src="" type="video/mp4" />
-                Tu navegador no soporta reproducción de video HTML5.
-              </video>
-              <div class="fila-video-input">
-                <input type="text" id="urlVideoNavidad" placeholder="Pega aquí la ruta o enlace del video editado (.mp4)" />
-                <button type="button" class="btn-cargar-video" data-target-player="playerNavidad" data-target-input="urlVideoNavidad">Montar video</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Campaña Sitcom Retro -->
-          <article class="tarjeta-beige tarjeta-campana">
-            <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-              <span class="chip-vino">Campaña Sitcom Retro</span>
-              <span class="chip-petroleo">Estética 90s</span>
-            </div>
-            <h3>Campaña Institucional Sitcom Retro</h3>
-            <p class="desc-campana">
-              Con estética y ritmo de comedia televisiva de los años 90, muestra el día a día del equipo y el ritual del café mientras invita a las marcas a conversar.
-            </p>
-
-            <div class="cuadro-video">
-              <label for="urlVideoRetro">Cuadro de video editado — Sitcom Retro</label>
-              <video id="playerRetro" controls preload="metadata">
-                <source src="" type="video/mp4" />
-                Tu navegador no soporta reproducción de video HTML5.
-              </video>
-              <div class="fila-video-input">
-                <input type="text" id="urlVideoRetro" placeholder="Pega aquí la ruta o enlace del video editado (.mp4)" />
-                <button type="button" class="btn-cargar-video" data-target-player="playerRetro" data-target-input="urlVideoRetro">Montar video</button>
-              </div>
+              <span class="etiqueta-video">Video editado · Intervención Navideña</span>
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/48q9eIBwLcU?si=pyF49fAobuKfg_0O" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
           </article>
         </div>
 
-        <!-- Guiones escritos, guiones técnicos, storyboard y paso a paso -->
+        <!-- Guiones escritos, guiones técnicos, storyboard y paso a paso (editables en código) -->
         <div class="caja-guiones" id="guiones-paso">
           <span class="chip-petroleo">Preproducción &amp; Montaje</span>
           <h3>Guiones, Storyboard y Paso a Paso</h3>
           <p style="color:var(--tinta-suave); font-size:0.93rem;">
-            Monta y edita aquí tus guiones escritos, guiones técnicos, storyboard y el paso a paso de producción de cada campaña.
+            Contenido estructurado directamente en el código de la página.
           </p>
 
           <div class="tabs-guion">
@@ -1015,29 +904,26 @@
           </div>
 
           <div class="panel-guion activo" id="guion-escrito">
-            <textarea id="txtGuionEscrito" aria-label="Guion escrito">CAMPAÑA NAVIDEÑA AV. BOLÍVAR — GUION ESCRITO
+            <div class="hoja-guion"><strong>CAMPAÑA NAVIDEÑA AV. BOLÍVAR — GUION ESCRITO</strong>
 Locación: Avenida Bolívar decorada de Navidad, Valencia.
 Desarrollo: Entre luces navideñas, movimiento en la avenida y el ritual del café, se revela el ángulo creativo de ARISTA.
-Cierre: “Historias que se tuestan, campañas que se crean.”</textarea>
-            <button type="button" class="btn btn-vino" onclick="guardarNota('txtGuionEscrito', 'Guion escrito')">Guardar cambios</button>
+Cierre: “Historias que se tuestan, campañas que se crean.”</div>
           </div>
 
           <div class="panel-guion" id="guion-tecnico">
-            <textarea id="txtGuionTecnico" aria-label="Guion técnico">GUION TÉCNICO (PLANO / CÁMARA / AUDIO / DURACIÓN)
+            <div class="hoja-guion"><strong>GUION TÉCNICO (PLANO / CÁMARA / AUDIO / DURACIÓN)</strong>
 00:00 - 00:12 | Plano general Av. Bolívar navideña | Cámara estable / movimiento | Luces y ambiente decembrino.
 00:12 - 00:28 | Plano medio café narrativo | Foco selectivo | Sonido de café + base rítmica.
 00:28 - 00:45 | Plano medio / interacción equipo | Ritmo ágil | Diálogo / remate Sitcom Retro.
-00:45 - 01:00 | Plano detalle / logo ARI-STA | Transición limpia | Cierre de marca.</textarea>
-            <button type="button" class="btn btn-vino" onclick="guardarNota('txtGuionTecnico', 'Guion técnico')">Guardar cambios</button>
+00:45 - 01:00 | Plano detalle / logo ARISTA | Transición limpia | Cierre de marca.</div>
           </div>
 
           <div class="panel-guion" id="guion-storyboard">
-            <textarea id="txtStoryboard" aria-label="Storyboard">STORYBOARD POR CUADROS
+            <div class="hoja-guion"><strong>STORYBOARD POR CUADROS</strong>
 Cuadro 01: Luces navideñas de la Av. Bolívar; entra el foco sobre la escena.
 Cuadro 02: Taza / café narrativo en tonos vino tinto y beige.
 Cuadro 03: Momento de equipo o intervención en set con tono cercano.
-Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
-            <button type="button" class="btn btn-vino" onclick="guardarNota('txtStoryboard', 'Storyboard')">Guardar cambios</button>
+Cuadro 04: Placa final con el logotipo oficial de ARISTA.</div>
           </div>
 
           <div class="panel-guion" id="guion-pasoapaso">
@@ -1055,18 +941,16 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
                 <p>Rodar tomas principales, detalles del café y recursos de apoyo.</p>
               </div>
               <div class="paso-item">
-                <strong>Paso 04 · Edición &amp; Video</strong>
-                <p>Editar, musicalizar y cargar el archivo final en el cuadro de campaña.</p>
+                <strong>Paso 04 · Edición &amp; Montaje en Código</strong>
+                <p>Exportar el video final y colocar su ruta en la etiqueta &lt;video&gt;.</p>
               </div>
             </div>
           </div>
-
-          <p id="avisoGuion" style="margin-top:0.65rem; font-size:0.86rem; font-weight:700; color:var(--petroleo);"></p>
         </div>
       </div>
     </section>
 
-    <!-- 3. DEPARTAMENTOS + ORGANIGRAMA RENOVADO -->
+    <!-- 3. DEPARTAMENTOS + ORGANIGRAMA -->
     <section class="seccion" id="departamentos" style="padding-top:0.5rem;">
       <div class="contenedor">
         <div class="encabezado-sec">
@@ -1091,7 +975,7 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
           </article>
 
           <article class="tarjeta-beige tarjeta-depto">
-            <span class="chip-petroleo">Planificación y Estrategia</span>
+            <span class="chip-petroleo">Departamento de Planning</span>
             <h3>Investigación, Audiencia y Rumbo</h3>
             <p style="color:var(--tinta-suave); font-size:0.93rem;">
               Analiza el contexto, el público y las oportunidades para definir hacia dónde debe ir cada campaña.
@@ -1117,7 +1001,6 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
           </article>
         </div>
 
-        <!-- Organigrama más limpio y estético -->
         <div class="organigrama-renovado">
           <div class="organigrama-cabecera">
             <span class="chip-petroleo">Estructura de la Agencia</span>
@@ -1145,7 +1028,7 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
             <div class="org-rama-col">
               <div class="org-conector-vertical"></div>
               <div class="org-tarjeta-area">
-                <span class="area-titulo">Planificación y Estrategia</span>
+                <span class="area-titulo">Departamento de Planning</span>
                 <span class="area-lider">Ashley Machado</span>
                 <p>Investigación, insights, audiencias y rumbo estratégico.</p>
               </div>
@@ -1164,22 +1047,22 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
       </div>
     </section>
 
-    <!-- 4. EQUIPO: ESTILO DE CADA INTEGRANTE + CÍRCULO DE FOTO -->
+    <!-- 4. EQUIPO: FOTOS CONFIGURADAS DESDE EL CÓDIGO -->
     <section class="seccion" id="equipo" style="padding-top:0.5rem;">
       <div class="contenedor">
         <div class="encabezado-sec">
           <h2>Nuestro <em>equipo</em></h2>
           <p>
-            El estilo particular de cada integrante y el espacio circular para colocar la foto de cada uno.
+            El estilo particular de cada integrante. Cambia las rutas en <code>src="..."</code> de cada imagen en el código cuando quieras.
           </p>
         </div>
 
         <div class="grid-3">
           <article class="tarjeta-beige miembro-card">
             <div class="cabecera-miembro">
-              <div class="marco-foto" id="marco-angel">
-                <img id="img-angel" alt="Foto de Ángel Herrera" />
-                <span>AH</span>
+              <div class="marco-foto">
+                <!-- Cambia src por la ruta de la foto de Ángel -->
+                <img class="foto-equipo" src="Angel.jpg" alt="Foto de Ángel Herrera" />
               </div>
               <div>
                 <span class="chip-vino">Cuentas</span>
@@ -1190,17 +1073,13 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
             <p style="color:var(--tinta-suave); font-size:0.93rem;">
               Aporta claridad y confianza: escucha con atención, ordena procesos y acompaña cada acuerdo para que todo avance con fluidez y calidez.
             </p>
-            <label class="input-foto-label">
-              Subir foto de Ángel
-              <input type="file" accept="image/*" data-marco="marco-angel" data-img="img-angel" />
-            </label>
           </article>
 
           <article class="tarjeta-beige miembro-card">
             <div class="cabecera-miembro">
-              <div class="marco-foto" id="marco-ashley">
-                <img id="img-ashley" alt="Foto de Ashley Machado" />
-                <span>AM</span>
+              <div class="marco-foto">
+                <!-- Cambia src por la ruta de la foto de Ashley -->
+                <img class="foto-equipo" src="Ashley.jpeg" alt="Foto de Ashley Machado" />
               </div>
               <div>
                 <span class="chip-petroleo">Estrategia</span>
@@ -1211,17 +1090,13 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
             <p style="color:var(--tinta-suave); font-size:0.93rem;">
               Aporta profundidad y criterio: observa detalles del mercado y del comportamiento humano para construir estrategias con sentido.
             </p>
-            <label class="input-foto-label">
-              Subir foto de Ashley
-              <input type="file" accept="image/*" data-marco="marco-ashley" data-img="img-ashley" />
-            </label>
           </article>
 
           <article class="tarjeta-beige miembro-card">
             <div class="cabecera-miembro">
-              <div class="marco-foto" id="marco-erika">
-                <img id="img-erika" alt="Foto de Erika Ojeda" />
-                <span>EO</span>
+              <div class="marco-foto">
+                <!-- Cambia src por la ruta de la foto de Erika -->
+                <img class="foto-equipo" src="Erika.jpeg" alt="Foto de Erika Ojeda" />
               </div>
               <div>
                 <span class="chip-vino">Creatividad</span>
@@ -1232,10 +1107,6 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
             <p style="color:var(--tinta-suave); font-size:0.93rem;">
               Aporta sensibilidad estética y narrativa: cuida el ángulo visual, la composición y la emoción de cada historia y campaña.
             </p>
-            <label class="input-foto-label">
-              Subir foto de Erika
-              <input type="file" accept="image/*" data-marco="marco-erika" data-img="img-erika" />
-            </label>
           </article>
         </div>
       </div>
@@ -1255,19 +1126,6 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
     btnMenu.addEventListener('click', () => menuNav.classList.toggle('abierto'));
     menuNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuNav.classList.remove('abierto')));
 
-    // Montar video editado en cada campaña
-    document.querySelectorAll('.btn-cargar-video').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const player = document.getElementById(btn.dataset.targetPlayer);
-        const input = document.getElementById(btn.dataset.targetInput);
-        const url = input.value.trim();
-        if (!url) return;
-        player.src = url;
-        player.load();
-      });
-    });
-
-    // Pestañas de guiones, storyboard y paso a paso
     const tabsGuion = document.querySelectorAll('.tab-guion');
     const panelesGuion = document.querySelectorAll('.panel-guion');
     tabsGuion.forEach(tab => {
@@ -1277,33 +1135,6 @@ Cuadro 04: Placa final con el logotipo apilado ARI / STA.</textarea>
         panelesGuion.forEach(p => p.classList.remove('activo'));
         tab.classList.add('activo');
         document.getElementById(`guion-${target}`).classList.add('activo');
-      });
-    });
-
-    function guardarNota(idTextarea, nombreBloque) {
-      const texto = document.getElementById(idTextarea).value;
-      localStorage.setItem(`arista_${idTextarea}`, texto);
-      document.getElementById('avisoGuion').textContent = `${nombreBloque} guardado en tu navegador.`;
-    }
-
-    ['txtGuionEscrito', 'txtGuionTecnico', 'txtStoryboard'].forEach(id => {
-      const guardado = localStorage.getItem(`arista_${id}`);
-      if (guardado) document.getElementById(id).value = guardado;
-    });
-
-    // Subir y mostrar foto en el círculo de cada integrante
-    document.querySelectorAll('.input-foto-label input[type="file"]').forEach(input => {
-      input.addEventListener('change', (e) => {
-        const archivo = e.target.files[0];
-        if (!archivo) return;
-        const lector = new FileReader();
-        lector.onload = () => {
-          const marco = document.getElementById(input.dataset.marco);
-          const img = document.getElementById(input.dataset.img);
-          img.src = lector.result;
-          marco.classList.add('con-foto');
-        };
-        lector.readAsDataURL(archivo);
       });
     });
   </script>
